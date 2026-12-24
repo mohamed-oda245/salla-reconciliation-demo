@@ -23,17 +23,19 @@
   .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .f{display:block}
   .f .lbl{display:block;font-size:12px;color:#555a63;margin:0 0 4px}
-  .f .hint{display:block;font-size:10.5px;color:#6b7078;margin:1px 0 0}
+  .f .hint{display:block;font-size:11.5px;color:#5f636b;margin:2px 0 0}
   .f input{width:100%;font-family:inherit;font-size:16px;font-weight:600;padding:9px 10px;border:1px solid #cfd4da;border-radius:9px;background:#fff;color:#14161a;text-align:right}
   .f input:focus{outline:2px solid #14161a;outline-offset:1px;border-color:#14161a}
-  .result{margin:14px 0 0;padding:12px 12px 11px;background:#f5f7f9;border:1px solid #e2e5ea;border-radius:11px}
+  .result{margin:14px 0 0;padding:13px 0 0;border-top:1px solid #e2e5ea}
+  .r-line{display:block;margin:2px 0 4px}
+  .r-cur{font-size:15px;font-weight:600;color:#4a4f57;margin-inline-start:5px}
   .r-lbl{display:block;font-size:12px;color:#555a63}
-  .r-val{display:block;font-size:26px;font-weight:700;line-height:1.2;margin:2px 0 4px;color:#14161a}
+  .r-val{display:inline;font-size:26px;font-weight:700;line-height:1.2;color:#14161a}
   .r-val.gap{color:#9c2b1f}
   .r-val.ok{color:#2a6647}
   .r-val.neg{color:#7a4a12}
-  .r-msg{display:block;font-size:12.5px;color:#4a4f57;line-height:1.6}
-  .calc-note{margin:12px 0 0;font-size:11.5px;color:#5f636b;line-height:1.6}
+  .r-msg{display:block;font-size:13px;color:#4a4f57;line-height:1.6}
+  .calc-note{margin:12px 0 0;font-size:12.5px;color:#5f636b;line-height:1.6}
   h2{font-size:13.5px;font-weight:600;color:#555a63;margin:0 0 10px}
   .summary{background:#f5f7f9;border:1px solid #e2e5ea;border-radius:14px;padding:18px 18px 16px;margin:0 0 18px}
   .summary .lbl{display:block;color:#555a63;font-size:13.5px;margin:0 0 4px}
@@ -46,13 +48,13 @@
   .row{background:#ffffff;border:1px solid #e2e5ea;border-radius:14px;padding:13px 14px 12px;margin:0 0 10px}
   .row-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 10px}
   .ord{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-  .tag{font-size:11px;font-weight:600;color:#7a4a12;background:#fdf3e3;border:1px solid #f0dcbb;border-radius:5px;padding:1px 6px}
+  .tag{font-size:11.5px;font-weight:600;color:#7a4a12;background:#fdf3e3;border:1px solid #f0dcbb;border-radius:5px;padding:1px 6px}
   .date{font-size:12.5px;color:#6b7078;white-space:nowrap}
   .cells{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}
   .cell{min-width:0}
-  .cell .lbl{display:block;font-size:11.5px;color:#6b7078;margin:0 0 2px}
+  .cell .lbl{display:block;font-size:12px;color:#6b7078;margin:0 0 2px}
   .cell .val{display:block;font-size:16.5px;font-weight:600;white-space:nowrap}
-  .cell .sub{display:block;font-size:11px;color:#6b7078;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cell .sub{display:block;font-size:11.5px;color:#6b7078;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .g-gap{color:#9c2b1f}
   .g-zero{color:#2a6647}
   .g-pend{color:#4a4f57}
@@ -82,7 +84,7 @@
     </div>
     <div class="result">
       <span class="r-lbl">الفرق</span>
-      <span class="r-val num" id="r-val">—</span>
+      <span class="r-line"><span class="r-val num" id="r-val">—</span><span class="r-cur" id="r-cur">ر.س</span></span>
       <span class="r-msg" id="r-msg">أدخل أرقام الطلب ليظهر الفرق.</span>
     </div>
     <p class="calc-note">لا يُرسل أي رقم إلى أي جهة، ولا يُسجَّل في مكان. الحساب كله داخل متصفحك.</p>
@@ -290,7 +292,7 @@
 <script>
 (function(){
   var els=['f-total','f-ship','f-disc','f-bank'].map(function(i){return document.getElementById(i)});
-  var out=document.getElementById('r-val'), msg=document.getElementById('r-msg');
+  var out=document.getElementById('r-val'), msg=document.getElementById('r-msg'), cur=document.getElementById('r-cur');
   var AR='٠١٢٣٤٥٦٧٨٩';
   function cents(s){
     if(s===null||s===undefined) return null;
@@ -318,12 +320,14 @@
     if(!any){
       out.textContent='—';
       out.className='r-val num';
+      cur.style.display='none';
       msg.textContent=MSG_EMPTY;
       return;
     }
     var t=v[0]||0, sh=v[1]||0, d=v[2]||0, b=v[3]||0;
     var diff=(t+sh-d)-b;
-    out.textContent=fmt(diff)+' ر.س';
+    out.textContent=fmt(diff);
+    cur.style.display='inline';
     if(diff===0){ out.className='r-val num ok'; msg.textContent=MSG_OK; }
     else if(diff>0){ out.className='r-val num gap'; msg.textContent=MSG_GAP; }
     else { out.className='r-val num neg'; msg.textContent=MSG_NEG; }
