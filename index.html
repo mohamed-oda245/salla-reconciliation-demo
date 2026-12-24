@@ -19,7 +19,11 @@
   h1{font-size:21px;line-height:1.5;font-weight:700;margin:0 0 22px;letter-spacing:-0.2px}
   .calc{background:#ffffff;border:1px solid #dfe3e8;border-radius:14px;padding:16px;margin:0 0 26px}
   .calc-h{font-size:16.5px;font-weight:700;margin:0 0 4px;color:#14161a}
-  .calc-lead{margin:0 0 14px;font-size:13.5px;color:#4a4f57}
+  .calc-lead{margin:0 0 10px;font-size:13.5px;font-weight:600;color:#14161a}
+  .steps{list-style:none;margin:0 0 0;padding:0}
+  .steps li{display:flex;gap:10px;align-items:flex-start;margin:0 0 9px;font-size:14.5px;line-height:1.55}
+  .steps .n{flex:0 0 22px;height:22px;border-radius:50%;background:#14161a;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .calc-close{margin:2px 0 14px;padding-top:12px;border-top:1px solid #e8eaee;font-size:13.5px;line-height:1.7;color:#3f434a}
   .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .f{display:block}
   .f .lbl{display:block;font-size:12px;color:#555a63;margin:0 0 4px}
@@ -75,7 +79,13 @@
 
   <section class="calc">
     <h2 class="calc-h">افحص طلباً واحداً من متجرك</h2>
-    <p class="calc-lead">خذ أي طلب، وأدخل أرقامه هنا.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><span class="t">خذ أي طلب من متجرك.</span></li>
+      <li><span class="n">2</span><span class="t">دوّن إجمالي الطلب، مع الشحن والخصم.</span></li>
+      <li><span class="n">3</span><span class="t">قارن المتبقي مع المبلغ الذي وصل فعلاً إلى حسابك البنكي.</span></li>
+    </ol>
+    <p class="calc-close">لو تطابق الرقمان فلا شيء يستدعي القلق، ولو اختلفا فهذا هو الفرق الذي يعرضه التقرير لكل طلب في الفترة.</p>
+    <p class="calc-lead">وهذا نفسه، أثناء الكتابة.</p>
     <div class="fields">
       <label class="f"><span class="lbl">إجمالي الطلب</span><input id="f-total" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0.00"><span class="hint">قبل الشحن والخصم</span></label>
       <label class="f"><span class="lbl">الشحن</span><input id="f-ship" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0.00"></label>
