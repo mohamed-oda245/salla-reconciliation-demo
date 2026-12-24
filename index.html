@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<title>مطابقة مبيعات المتجر مع البنك</title>
+<title>ما يسجّله سلة على الطلب ليس ما يصل إلى البنك</title>
 <style>
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -16,8 +16,9 @@
   }
   .wrap{max-width:560px;margin:0 auto}
   .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;unicode-bidi:plaintext}
-  h1{font-size:23px;line-height:1.35;font-weight:700;margin:0 0 6px;letter-spacing:-0.2px}
-  .lead{margin:0 0 20px;color:#555a63;font-size:15px}
+  h1{font-size:21px;line-height:1.5;font-weight:700;margin:0 0 22px;letter-spacing:-0.2px}
+  .matter{margin:18px 0 0;font-size:15px;font-weight:600;color:#14161a;line-height:1.6}
+  .close{margin:6px 0 0;font-size:14.5px;color:#3f434a;line-height:1.7}
   .summary{background:#f5f7f9;border:1px solid #e2e5ea;border-radius:14px;padding:18px 18px 16px;margin:0 0 18px}
   .summary .lbl{display:block;color:#555a63;font-size:13.5px;margin:0 0 4px}
   .summary .big{display:block;font-size:34px;line-height:1.15;font-weight:700;color:#9c2b1f;letter-spacing:-0.5px}
@@ -26,7 +27,7 @@
   .summary .pending b{font-weight:600;color:#14161a}
   .summary .meta{display:block;margin:10px 0 0;padding-top:10px;border-top:1px solid #e2e5ea;color:#4a4f57;font-size:13.5px}
   .summary .meta b{font-weight:600;color:#14161a}
-  .check{background:#ffffff;border:1px solid #e2e5ea;border-radius:14px;padding:16px 16px 14px;margin:0 0 26px}
+  .check{background:#f5f7f9;border:1px solid #e2e5ea;border-radius:14px;padding:16px 16px 14px;margin:0 0 26px}
   .check-h{font-size:16px;font-weight:700;margin:0 0 12px;color:#14161a}
   .steps{list-style:none;margin:0;padding:0}
   .steps li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:14.5px;line-height:1.55}
@@ -50,7 +51,7 @@
   .note{margin:22px 0 0;font-size:12.5px;line-height:1.7;color:#5f636b;border-top:1px solid #e2e5ea;padding-top:14px}
   @media (min-width:520px){
     body{padding:36px 20px 56px}
-    h1{font-size:26px}
+    h1{font-size:24px}
     .cells{grid-template-columns:1.4fr 1fr 1fr;gap:12px}
     .cell .val{font-size:17.5px}
   }
@@ -58,8 +59,19 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>مطابقة مبيعات المتجر مع البنك</h1>
-  <p class="lead">كل طلب، والمبلغ الذي وصل فعلاً إلى الحساب البنكي، والفرق بينهما.</p>
+  <h1>ما يسجّله سلة على الطلب ليس هو ما يصل إلى حسابك البنكي، والفرق يتوزّع على أكثر من بند.</h1>
+
+  <section class="check">
+    <h2 class="check-h">افحص طلباً واحداً من متجرك الآن</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><span class="t">خذ أي طلب من متجرك.</span></li>
+      <li><span class="n">2</span><span class="t">دوّن إجمالي الطلب، مع الشحن والخصم.</span></li>
+      <li><span class="n">3</span><span class="t">قارن المتبقي مع المبلغ الذي وصل فعلاً إلى حسابك البنكي.</span></li>
+    </ol>
+    <p class="check-close">لو تطابق الرقمان فلا شيء يستدعي القلق، ولو اختلفا فهذا هو الفرق الذي يعرضه التقرير لكل طلب في الفترة.</p>
+  </section>
+
+  <h2>هكذا يبدو التقرير</h2>
 
   <section class="summary">
     <span class="lbl">الفرق في الطلبات المسوّاة</span>
@@ -68,17 +80,6 @@
     <span class="meta">الفترة: نوفمبر 2026 · <b class="num">8</b> طلبات · إجمالي المبيعات <b class="num s-tot">2,656.00</b> ر.س · وصل للبنك <b class="num s-bank">2,344.76</b> ر.س</span>
   </section>
 
-  <section class="check">
-    <h2 class="check-h">افحص طلباً واحداً من متجرك الآن</h2>
-    <ol class="steps">
-      <li><span class="n">1</span><span class="t">خذ أي طلب من متجرك.</span></li>
-      <li><span class="n">2</span><span class="t">دوّن إجمالي الطلب، والشحن، والخصم.</span></li>
-      <li><span class="n">3</span><span class="t">قارن المتبقي مع المبلغ الذي وصل فعلاً إلى حسابك البنكي.</span></li>
-    </ol>
-    <p class="check-close">لو تطابق الرقمان فلا شيء يستدعي القلق، ولو اختلفا فالفرق الذي تراه هو نفسه ما يعرضه التقرير لكل طلب في الفترة.</p>
-  </section>
-
-  <h2>وهكذا يبدو التقرير</h2>
       <article class="row">
         <div class="row-top">
           <span class="ord">طلب <span class="num">10231</span></span>
@@ -264,7 +265,10 @@
         </div>
       </article>
 
-  <p class="note">هذه صفحة عيّنة بأرقام تجريبية لمتجر غير حقيقي، وليست بيانات أي متجر قائم. الغرض منها توضيح شكل التقرير فقط.</p>
+  <p class="matter">الفرق في الطلب الواحد صغير، لكنه يتكرر على كل طلب.</p>
+  <p class="close">الأداة تعمل هذا لكل طلب في الفترة دفعة واحدة، حتى لا تفتح كشف البنك سطراً سطراً.</p>
+
+  <p class="note">هذه صفحة عيّنة بأرقام تجريبية لمتجر غير حقيقي، وليست بيانات أي متجر قائم.</p>
 </div>
 </body>
 </html>
